@@ -43,6 +43,7 @@ Retail banks face continuous pressure from customer attrition, dormant accounts,
 ---
 
 ## Dashboard Overview (6 Interactive Pages)
+
 1. **Executive Summary:** High-level KPIs (60K customers, 95K accounts, 81.42% retention rate), yearly transaction trend, top states, and churn distribution.
 2. **Customer & Account:** Balance, credit score distribution, account type split, age groups, occupation breakdown, and gender ratio.
 3. **Transaction & Fraud Analysis:** 1.05M transactions, channel performance (UPI, Online Banking, Branch, Mobile App, ATM, POS), merchant categories, and fraud tracking (5K fraud txns worth ₹10M).
@@ -50,6 +51,9 @@ Retail banks face continuous pressure from customer attrition, dormant accounts,
 5. **Churn & Retention Analysis:** 100% stacked churn views across State, Age Group, Account Type, and At-Risk customers by Occupation.
 6. **Key Insights & Recommendations:** Consulting-style summary linking data-backed insights to prioritized actions, owners, timelines, and target KPIs.
 
+### Power BI Dashboard Preview
+
+[View Complete Power BI Dashboard (PDF)](Power%20bi%20Images.pdf)
 ---
 
 ## Key Insights & Recommendations
@@ -63,4 +67,4 @@ Retail banks face continuous pressure from customer attrition, dormant accounts,
 ## How to Run
 1. Download `BANK CUSTOMER CHURN & RETENTION ANALYTICS.pbix` and open it in **Power BI Desktop**.
 2. Execute `Bank Customer Churn Analysis.sql` in **MySQL** against your imported banking schema.
-3. Add dashboard screenshots in an `/images` folder and embed them here for quick preview.
+3. View the complete dashboard using the Power BI Dashboard Preview link above.
