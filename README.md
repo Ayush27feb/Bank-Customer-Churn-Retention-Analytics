@@ -34,7 +34,7 @@ Retail banks face continuous pressure from customer attrition, dormant accounts,
 
 ---
 
-## SQL Analysis (`Bank Customer Churn Analysis.sql`)
+## SQL Analysis (`BANK CUSTOMER CHURN & RETENTION ANALYTICS SQL.sql`)
 * **Level 1 — Business Understanding & Basic SQL (Q01–Q10):** Customer count, gender/state distribution, average income & credit score, account types & balances, branch summary, peak acquisition year.
 * **Level 2 — Joins & Banking Analysis (Q11–Q20):** Multi-account customers, top 10 depositors, monthly transaction trends, channel & merchant breakdown, card issuance, fraud counts/value, loan disbursements & repayments.
 * **Level 3 — Advanced SQL & Business Insights (Q21–Q30):** Latest transaction per customer (`ROW_NUMBER`), top 5 customers per state (`DENSE_RANK`), credit-score and loan-size bucketing, support ticket satisfaction analysis.
@@ -55,6 +55,18 @@ Retail banks face continuous pressure from customer attrition, dormant accounts,
 
 [View Complete Power BI Dashboard (PDF)](Power%20bi%20Images.pdf)
 ---
+## Key Performance Indicators (KPIs)
+
+| KPI | Value |
+|---|---:|
+| Total Customers | 60K |
+| Active Customers | 34K |
+| At-Risk Customers | 11K |
+| Churned Customers | 10K |
+| Never Transacted Customers | 4K |
+| Customer Churn Rate | 17.27% |
+| Customer Retention Rate | 81.42% |
+
 
 ## Key Insights & Recommendations
 * **Retention Risk:** Combined **Churned (10.36K / 17.27%)** and **At-Risk (11.09K / 18.48%)** segments represent **~35.75%** of the base, putting Savings-heavy deposits (**48K accounts**, **₹1.18bn**) under risk. *Action:* Proactive outreach and targeted fee waivers for 11K At-Risk customers within 30 days (**Target: -20% At-Risk**).
@@ -66,5 +78,5 @@ Retail banks face continuous pressure from customer attrition, dormant accounts,
 
 ## How to Run
 1. Download `BANK CUSTOMER CHURN & RETENTION ANALYTICS.pbix` and open it in **Power BI Desktop**.
-2. Execute `Bank Customer Churn Analysis.sql` in **MySQL** against your imported banking schema.
+2. Execute `BANK CUSTOMER CHURN & RETENTION ANALYTICS.sql` in **MySQL** against your imported banking schema.
 3. View the complete dashboard using the Power BI Dashboard Preview link above.
