@@ -17,7 +17,6 @@ Retail banks face continuous pressure from customer attrition, dormant accounts,
 ---
 
 ## Dataset Schema (10 Tables)
-*Because the full Excel workbook exceeds GitHub's 100 MB file-size limit, the complete raw dataset is hosted externally [add your Google Drive/OneDrive link here].*
 
 | Table | Key Columns |
 | :--- | :--- |
@@ -39,7 +38,7 @@ Retail banks face continuous pressure from customer attrition, dormant accounts,
 * **Level 1 — Business Understanding & Basic SQL (Q01–Q10):** Customer count, gender/state distribution, average income & credit score, account types & balances, branch summary, peak acquisition year.
 * **Level 2 — Joins & Banking Analysis (Q11–Q20):** Multi-account customers, top 10 depositors, monthly transaction trends, channel & merchant breakdown, card issuance, fraud counts/value, loan disbursements & repayments.
 * **Level 3 — Advanced SQL & Business Insights (Q21–Q30):** Latest transaction per customer (`ROW_NUMBER`), top 5 customers per state (`DENSE_RANK`), credit-score and loan-size bucketing, support ticket satisfaction analysis.
-* **Level 4 — SQL & Business Analysis (Q31–Q40):** Last qualifying activity date across account & card transactions (`UNION ALL`), above-average income/balance filters, unpaid loans, late-payment percentage by loan type, running totals, monthly loan disbursement ranking, and double-count-safe branch loan vs. repayment aggregation.[cite: 18]
+* **Level 4 — SQL & Business Analysis (Q31–Q40):** Last qualifying activity date across account & card transactions (`UNION ALL`), above-average income/balance filters, unpaid loans, late-payment percentage by loan type, running totals, monthly loan disbursement ranking, and double-count-safe branch loan vs. repayment aggregation.
 
 ---
 
