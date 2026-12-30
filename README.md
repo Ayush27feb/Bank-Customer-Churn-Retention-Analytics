@@ -1,82 +1,105 @@
 # Bank Customer Churn & Retention Analytics
 
-An end-to-end banking analytics portfolio project built using **Excel**, **MySQL**, and **Power BI** to analyze customer behavior, account distribution, transaction & fraud trends, loan portfolio risk, customer support friction, and churn/retention drivers.
+An end-to-end portfolio project using **Excel**, **MySQL** and **Power BI** to study customer activity, transactions, card fraud, loans and customer support for a retail bank.
+
+> **Note:** This project uses a practice dataset that appears to be synthetic. The findings show the analysis approach and do not describe any real bank.
 
 ---
 
 ## Business Problem
-Retail banks face continuous pressure from customer attrition, dormant accounts, card fraud, and loan defaults. The goal of this project is to consolidate multi-table banking data into an actionable executive report that helps leadership identify **at-risk segments**, **high-risk credit borrowers**, and **operational bottlenecks**, backed by prioritized recommendations.
+Retail banks lose value when customers stop transacting. This project answers:
+
+1. How many customers are Active, At Risk, Churned or have never transacted?
+2. Does churn differ by state, age group or account type?
+3. Where are the fraud, loan and support problem areas?
 
 ---
 
-## Tools & Tech Stack
-* **Microsoft Excel:** Raw data cleaning, formatting, and initial exploration
-* **SQL (MySQL):** 40 structured analytical queries across 4 levels (Basic SQL, Joins, Window Functions, CTEs & Business Analysis)
-* **Power BI Desktop:** Star-schema data modeling, DAX measures, synced slicers (`State`, `Age Group`, `Gender`), and a 6-page interactive dashboard
+## Solution
+A 6-page Power BI dashboard that classifies customers by transaction activity and tracks fraud, loans and support tickets, so a retention team knows whom to contact first.
 
 ---
 
-## Dataset Schema (10 Tables)
+## Churn Definition
+Churn is based on the last account or card transaction, measured from the latest transaction date in the data (**30 June 2026**).
+
+| Status | Rule |
+|---|---|
+| Active | Last transaction within 90 days |
+| At Risk | 91 to 180 days ago |
+| Churned | More than 180 days ago |
+| Never Transacted | No transaction on record |
+
+The 90 and 180 day limits are assumptions made for this project. The classification is built in DAX.
+
+---
+
+## Key Results
+
+| Status | Customers | % of customers who transacted (55,786) |
+|---|---:|---:|
+| Active | 34,332 | 61.54% |
+| At Risk | 11,090 | 19.88% |
+| Churned | 10,364 | 18.58% |
+
+* **Retention rate** (Active + At Risk): **81.42%**
+* **Never transacted:** 4,214 of 60,000 customers (7.02%)
+
+---
+
+## Key Insights
+* **Churn is spread evenly:** the major segments show very similar churn mixes, so demographics alone are not enough to target retention.
+* **Retention opportunity:** 11,090 At Risk customers are the first group to contact.
+* **Activation gap:** 4,214 customers have no transaction at all.
+* **Fraud:** 5,223 card transactions (0.50%) are flagged as fraud, worth about ₹9.6M. ATM Withdrawal and Entertainment have the highest counts, though categories are close.
+* **Loans:** Defaulted and Written Off loans make up about 10% of loan value. The rate is similar across credit score bands.
+* **Support:** About 20% of 25,000 tickets are Open or Escalated.
+
+## Suggested Actions
+* Run an outreach campaign for At Risk customers and compare it with a control group.
+* Send first-transaction reminders to customers who have never transacted.
+* Review why credit score does not separate defaulters before changing lending rules.
+* Clear the Open and Escalated ticket backlog.
+
+---
+
+## Tools
+* **Excel:** data cleaning and initial exploration
+* **MySQL:** 40 queries (basics, joins, window functions, CTEs)
+* **Power BI:** data modeling, DAX measures, slicers and a 6-page dashboard
+
+---
+
+## Dataset (10 Tables)
 
 | Table | Key Columns |
-| :--- | :--- |
-| **customers** | `customer_id`, `name`, `gender`, `date_of_birth`, `city`, `state`, `phone`, `email`, `occupation`, `annual_income`, `join_date`, `credit_score` |
-| **accounts** | `account_id`, `customer_id`, `branch_id`, `account_type`, `balance`, `open_date`, `status` |
-| **transactions** | `Transaction_Id`, `Account_Id`, `Txn_date`, `Txn_Type`, `Amount`, `Channel`, `Merchant_Category` |
-| **cards** | `card_id`, `customer_id`, `account_id`, `card_type`, `issue_date`, `expiry_date`, `credit_limit`, `status` |
-| **card_transactions** | `card_txn_id`, `card_id`, `txn_date`, `merchant_category`, `amount`, `is_fraud`, `card type` |
-| **loans** | `loan_id`, `customer_id`, `branch_id`, `loan_type`, `loan_amount`, `interest_rate`, `term_months`, `start_date`, `status` |
-| **loan_payments** | `payment_id`, `loan_id`, `payment_date`, `amount_paid`, `principal_component`, `interest_component`, `late_payment_flag` |
-| **support_tickets** | `customer_id`, `issue_type`, `date_opened`, `date_resolved`, `status`, `satisfaction_score`, `Platfrom` |
-| **branches** | `branch_id`, `branch_name` |
-| **employees** | `employee_id`,	`name`,	`branch_id`	,`role`,`	hire_date`,`	salary`
+|---|---|
+| customers | customer_id, gender, date_of_birth, state, occupation, annual_income, join_date, credit_score |
+| accounts | account_id, customer_id, branch_id, account_type, balance, open_date, status |
+| transactions | Transaction_Id, Account_Id, Txn_date, Txn_Type, Amount, Channel, Merchant_Category |
+| cards | card_id, customer_id, account_id, card_type, credit_limit, status |
+| card_transactions | card_txn_id, card_id, txn_date, merchant_category, amount, is_fraud |
+| loans | loan_id, customer_id, branch_id, loan_type, loan_amount, interest_rate, start_date, status |
+| loan_payments | payment_id, loan_id, payment_date, amount_paid, late_payment_flag |
+| support_tickets | customer_id, issue_type, date_opened, date_resolved, status, satisfaction_score |
+| branches | branch_id, branch_name, city, state |
+| employees | employee_id, branch_id, role, hire_date, salary |
 
-
----
-
-## SQL Analysis (`BANK CUSTOMER CHURN & RETENTION ANALYTICS SQL.sql`)
-* **Level 1 — Business Understanding & Basic SQL (Q01–Q10):** Customer count, gender/state distribution, average income & credit score, account types & balances, branch summary, peak acquisition year.
-* **Level 2 — Joins & Banking Analysis (Q11–Q20):** Multi-account customers, top 10 depositors, monthly transaction trends, channel & merchant breakdown, card issuance, fraud counts/value, loan disbursements & repayments.
-* **Level 3 — Advanced SQL & Business Insights (Q21–Q30):** Latest transaction per customer (`ROW_NUMBER`), top 5 customers per state (`DENSE_RANK`), credit-score and loan-size bucketing, support ticket satisfaction analysis.
-* **Level 4 — SQL & Business Analysis (Q31–Q40):** Last qualifying activity date across account & card transactions (`UNION ALL`), above-average income/balance filters, unpaid loans, late-payment percentage by loan type, running totals, monthly loan disbursement ranking, and double-count-safe branch loan vs. repayment aggregation.
+### Known Data Limitations
+* The customers CSV has 1,244 records with gender "Other". The dashboard shows them split between Male and Female.
+* Some transactions are dated before the account opening date, and some accounts before the customer joining date.
+* Both transaction files contain exactly 1,048,575 rows, which is Excel's row limit, so they may be truncated.
+* Open and Escalated tickets also have a resolved date.
+* 2026 covers January to June only.
 
 ---
 
-## Dashboard Overview (6 Interactive Pages)
-
-1. **Executive Summary:** High-level KPIs (60K customers, 95K accounts, 81.42% retention rate), yearly transaction trend, top states, and churn distribution.
-2. **Customer & Account:** Balance, credit score distribution, account type split, age groups, occupation breakdown, and gender ratio.
-3. **Transaction & Fraud Analysis:** 1.05M transactions, channel performance (UPI, Online Banking, Branch, Mobile App, ATM, POS), merchant categories, and fraud tracking (5K fraud txns worth ₹10M).
-4. **Loan & Customer Service Analysis:** 22K loans (₹9.21bn disbursed), loan status breakdown, monthly disbursement trend, 72K late payments, and 25K support tickets by issue type.
-5. **Churn & Retention Analysis:** 100% stacked churn views across State, Age Group, Account Type, and At-Risk customers by Occupation.
-6. **Key Insights & Recommendations:** Consulting-style summary linking data-backed insights to prioritized actions, owners, timelines, and target KPIs.
-
-### Power BI Dashboard Preview
-
-[View Complete Power BI Dashboard (PDF)](Power%20bi%20Images.pdf)
----
-## Key Performance Indicators (KPIs)
-
-| KPI | Value |
-|---|---:|
-| Total Customers | 60K |
-| Active Customers | 34K |
-| At-Risk Customers | 11K |
-| Churned Customers | 10K |
-| Never Transacted Customers | 4K |
-| Customer Churn Rate | 17.27% |
-| Customer Retention Rate | 81.42% |
-
-
-## Key Insights & Recommendations
-* **Retention Risk:** Combined **Churned (10.36K / 17.27%)** and **At-Risk (11.09K / 18.48%)** segments represent **~35.75%** of the base, putting Savings-heavy deposits (**48K accounts**, **₹1.18bn**) under risk. *Action:* Proactive outreach and targeted fee waivers for 11K At-Risk customers within 30 days (**Target: -20% At-Risk**).
-* **Fraud & Support Friction:** **Card Blocked (2.6K)** and **Fraud Reports (2.5K)** lead 25K support tickets; **5K fraud transactions (₹10M)** were flagged. *Action:* Real-time fraud alerts and instant in-app card-block self-service within 45 days (**Target: -15% fraud txns, -20% tickets**).
-* **Credit Risk:** Over **20K customers** have a credit score **Below 500**, with **₹662.74M Defaulted** and **₹256.84M Written Off**. *Action:* Stricter underwriting and early-warning alerts within 60 days (**Target: defaults < 5% of book**).
-* **Dormant Accounts:** **4.21K customers (7.02%)** have never transacted. *Action:* Onboarding nudges and first-transaction incentives within 30 days (**Target: activate 25%**).
-
----
+## Files
+* [Dashboard preview (PDF)](Dashboard%20PDF.pdf)
+* [Power BI file](BANK%20CUSTOMER%20CHURN%20ANALYSIS.pbix)
+* [SQL queries](BANK%20CUSTOMERS.%20SQL.sql)
 
 ## How to Run
-1. Download `BANK CUSTOMER CHURN & RETENTION ANALYTICS.pbix` and open it in **Power BI Desktop**.
-2. Execute `BANK CUSTOMER CHURN & RETENTION ANALYTICS.sql` in **MySQL** against your imported banking schema.
-3. View the complete dashboard using the Power BI Dashboard Preview link above.
+1. Create a MySQL database named `Banking` and import the CSV files, using the table names listed above.
+2. Run `USE Banking;`, then run `BANK CUSTOMERS. SQL.sql`.
+3. Open `BANK CUSTOMER CHURN ANALYSIS.pbix` in Power BI Desktop. To refresh, point it to your MySQL server.
